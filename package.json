@@ -1,0 +1,62 @@
+
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+    isValidTransaction,
+    isValidBudget
+} from "../src/validation.js";
+
+import {
+    remainingBudget,
+    budgetMessage
+} from "../src/budget.js";
+
+test("Valid transaction", () => {
+
+    assert.equal(
+        isValidTransaction({
+            description: "Books",
+            amount: 500,
+            type: "expense",
+            date: "2026-12-23"
+        }),
+        true
+    );
+
+});
+
+test("Invalid transaction amount", () => {
+
+    assert.equal(
+        isValidTransaction({
+            description: "Books",
+            amount: -500,
+            type: "expense",
+            date: "2026-12-23"
+        }),
+        false
+    );
+
+});
+
+test("Valid monthly budget", () => {
+    assert.equal(isValidBudget(5000), true);
+});
+
+test("Invalid monthly budget", () => {
+    assert.equal(isValidBudget(-100), false);
+});
+
+test("Calculate remaining budget", () => {
+    assert.equal(remainingBudget(5000, 2000), 3000);
+});
+
+test("Budget exceeded warning", () => {
+
+    assert.equal(
+        budgetMessage(1000, 1500),
+        "⚠ Budget exceeded by ₹500.00"
+    );
+
+});
